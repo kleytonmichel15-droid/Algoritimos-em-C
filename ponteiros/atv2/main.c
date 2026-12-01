@@ -2,45 +2,25 @@
 #include <stdlib.h>
 #define N 10
 
-void ordenar(int *vetor, int tamanho) {
-    int i, j, aux;
-    for (i = 0; i < tamanho - 1; i++)
-        for (j = 0; j < tamanho - 1 - i; j++)
-            if (*(vetor + j) > *(vetor + j + 1)) {
-                aux = *(vetor + j);
-                *(vetor + j) = *(vetor + j + 1);
-                *(vetor + j + 1) = aux;
-            }
-}
-
-void mostrar(int *vetor, int tamanho) {
-    int i;
-    for (i = 0; i < tamanho; i++) printf("%d ", *(vetor + i));
-    printf("\n");
-}
+int crescente(const void *a, const void *b) { return *(int *)a - *(int *)b; }
 
 int main() {
-    int i, qtdPositivosPares = 0, qtdNegativosImpares = 0;
-    int *valores = malloc(N * sizeof(int));
-    int *positivosPares = malloc(N * sizeof(int));
-    int *negativosImpares = malloc(N * sizeof(int));
+    int i, qtdPP = 0, qtdNI = 0;
+    int *valores = malloc(N * sizeof(int)), *positivosPares = malloc(N * sizeof(int)), *negativosImpares = malloc(N * sizeof(int));
 
     for (i = 0; i < N; i++) {
         printf("Valor %d: ", i + 1);
         scanf("%d", valores + i);
-        if (*(valores + i) > 0 && *(valores + i) % 2 == 0)
-            *(positivosPares + qtdPositivosPares++) = *(valores + i);
-        else if (*(valores + i) < 0 && *(valores + i) % 2 != 0)
-            *(negativosImpares + qtdNegativosImpares++) = *(valores + i);
+        if (*(valores + i) > 0 && *(valores + i) % 2 == 0) *(positivosPares + qtdPP++) = *(valores + i);
+        else if (*(valores + i) < 0 && *(valores + i) % 2 != 0) *(negativosImpares + qtdNI++) = *(valores + i);
     }
-
-    ordenar(positivosPares, qtdPositivosPares);
-    ordenar(negativosImpares, qtdNegativosImpares);
+    qsort(positivosPares, qtdPP, sizeof(int), crescente);
+    qsort(negativosImpares, qtdNI, sizeof(int), crescente);
 
     printf("\nPositivos e pares: ");
-    mostrar(positivosPares, qtdPositivosPares);
-    printf("Negativos e impares: ");
-    mostrar(negativosImpares, qtdNegativosImpares);
+    for (i = 0; i < qtdPP; i++) printf("%d ", *(positivosPares + i));
+    printf("\nNegativos e impares: ");
+    for (i = 0; i < qtdNI; i++) printf("%d ", *(negativosImpares + i));
 
     free(valores); free(positivosPares); free(negativosImpares);
     return 0;
